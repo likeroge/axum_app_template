@@ -32,6 +32,25 @@ pub async fn create_user_form(
     }
 }
 
+pub async fn user_by_email(
+    State(pool): State<SqlitePool>,
+    Path(email): Path<String>,
+) -> ApiResult<ApiResponse> {
+    match repos::users_repo::find_user_by_email(&pool, email).await {
+        Ok(users) => Ok(ApiResponse::JsonResponse(serde_json::json!(users))),
+        Err(err) => Err(CustomError(err.to_string())),
+    }
+}
+pub async fn user_by_id(
+    State(pool): State<SqlitePool>,
+    Path(id): Path<i64>,
+) -> ApiResult<ApiResponse> {
+    match repos::users_repo::find_user_by_id(&pool, id).await {
+        Ok(user) => Ok(ApiResponse::JsonResponse(serde_json::json!(user))),
+        Err(err) => Err(CustomError(err.to_string())),
+    }
+}
+
 pub async fn delete_user(
     State(pool): State<SqlitePool>,
     Path(id): Path<i64>,

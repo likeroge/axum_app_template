@@ -44,6 +44,6 @@ pub async fn user_list(State(pool): State<SqlitePool>) -> impl IntoResponse {
                 }
             }
         }
-        Err(err) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
+        Err(err) => (StatusCode::BAD_REQUEST, err.to_string()).into_response(),
     }
 }

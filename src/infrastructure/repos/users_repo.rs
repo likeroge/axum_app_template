@@ -53,6 +53,22 @@ pub async fn find_user_by_id(pool: &SqlitePool, user_id: i64) -> Result<User, sq
     }
 }
 
+pub async fn find_user_by_email(
+    pool: &SqlitePool,
+    email: String,
+) -> Result<Vec<User>, sqlx::Error> {
+    match sqlx::query_as!(User, "SELECT * FROM users WHERE id=?", email)
+        .fetch_all(pool)
+        .await
+    {
+        Ok(user) => {
+            println!("User: {:?}", user);
+            Ok(user)
+        }
+        Err(err) => Err(err),
+    }
+}
+
 pub async fn create_user(pool: &SqlitePool, user_dto: CreateUser) -> Result<String, sqlx::Error> {
     match sqlx::query("INSERT INTO users (name, email) VALUES ($1, $2)")
         .bind(user_dto.username)
