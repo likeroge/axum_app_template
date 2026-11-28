@@ -11,10 +11,8 @@ use tower_http::{
     services::{ServeDir, ServeFile},
 };
 
-use crate::db::init_db;
 mod api;
 mod api_responses;
-mod db;
 mod domain;
 mod infrastructure;
 mod web;
@@ -44,7 +42,9 @@ async fn main() {
             ACCESS_CONTROL_ALLOW_ORIGIN,
         ]);
 
-    let pool = init_db().await.expect("Failed to init DB");
+    let pool = infrastructure::db::init_db()
+        .await
+        .expect("Failed to init DB");
 
     // Передаём пул через state
     let app = Router::new()
