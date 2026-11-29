@@ -47,7 +47,7 @@ pub async fn user_by_id(
 ) -> ApiResult<ApiResponse> {
     match repos::users_repo::find_user_by_id(&pool, id).await {
         Ok(user) => Ok(ApiResponse::JsonResponse(serde_json::json!(user))),
-        Err(err) => Err(CustomError(err.to_string())),
+        Err(err) => Err(ApiError::DataNotFound(err.to_string())),
     }
 }
 
